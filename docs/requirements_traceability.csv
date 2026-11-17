@@ -1,0 +1,11 @@
+Requirement,Feature,Phase,Tests,Criterion
+R-01,F-01,D-02,T-01,Invalid and broad roots rejected
+R-02,F-02,D-02,T-02/T-03,Sorted traversal and no links or reserved directory traversal
+R-03,F-03,D-03,T-04,Final suffix classification
+R-04,F-04,D-03,T-05/T-06,Content grouping and isolated hash failures
+R-05,F-05,D-04,T-07/T-08,Byte-identical plans and deterministic conflicts
+R-06,F-06,D-04,T-09,Unchanged input manifest and exclusive exports
+R-07,F-07,D-05,T-10/T-11,Exact consent ID and verification of source state
+R-08,F-08,D-05,T-12/T-13/T-14,Verified link and failure preservation
+R-09,F-09,D-06,T-15,UTF-8 report and consistent counts
+R-10,F-10,D-06,T-16,Partial and interrupted status with recovery
