@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smart-file-organizer-duplicate-finder"
-version = "1.0.0rc1"
+version = "1.0.0rc2"
 description = "Preview local file organization and find content duplicates."
 requires-python = ">=3.12"
 dependencies = []
@@ -17,3 +17,6 @@ smartfiles = "smartfiles.cli:main"
 
 [tool.ruff]
 target-version = "py312"
+
+[tool.setuptools.package-data]
+smartfiles = ["static/*.html", "static/*.css", "static/*.js"]

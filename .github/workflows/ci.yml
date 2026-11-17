@@ -25,5 +25,5 @@ jobs:
           .venv/bin/python -m compileall -q src
           .venv/bin/python -m pip check
           .venv/bin/python -m pytest -q
-          .venv/bin/pip-audit -r docs/dev-requirements.txt --no-deps
+          .venv/bin/pip-audit --local
           .venv/bin/smartfiles --help

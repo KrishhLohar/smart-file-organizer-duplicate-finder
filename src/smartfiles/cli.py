@@ -25,7 +25,7 @@ def parser():
         prog="smartfiles",
         description="Preview file organization and find content duplicates.",
     )
-    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0rc1")
+    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0rc2")
     commands = cli.add_subparsers(dest="command", required=True)
     for name, help_text in (
         ("scan", "preview moves and find matching content"),
@@ -48,6 +48,11 @@ def parser():
             command.add_argument("--plan", dest="plan_output", metavar="JSON")
         if name == "apply":
             command.add_argument("--confirm", required=True, metavar="PLAN_ID")
+    web = commands.add_parser("web", help="open a local browser workspace")
+    web.add_argument(
+        "--port", type=int, default=8765, help="loopback port (default 8765)"
+    )
+    web.add_argument("--root", help="initial folder to preview")
     return cli
 
 
@@ -143,6 +148,13 @@ def main(argv=None):
             raise ValueError(
                 "This build needs POSIX directory descriptors and O_NOFOLLOW"
             )
+        if args.command == "web":
+            from .web import serve
+
+            if not 0 <= args.port <= 65535:
+                raise ValueError("Port must be between 0 and 65535.")
+            serve(args.port, args.root)
+            return 0
         return run(args)
     except KeyboardInterrupt:
         print("Interrupted.", file=sys.stderr)

@@ -13,6 +13,16 @@ python3.12 -m venv .venv
 .venv/bin/smartfiles --help
 ```
 
+## Open the browser workspace
+
+```sh
+.venv/bin/smartfiles web
+```
+
+Open [Smartfiles on this device](http://127.0.0.1:8765/) and enter a local folder path. Scan the folder, filter the proposed moves, inspect duplicate groups, and use **Review & apply** to approve a plan. Export the plan or download an apply report as JSON. Run history shows the last ten apply and recovery runs in this session. Apply journals remain in the selected folder's `.smartfiles` directory and can also be inspected using the CLI.
+
+To start with a synthetic folder, use the setup commands below and run `.venv/bin/smartfiles web --root "$demo/sample"`. The server uses loopback and stops with Ctrl-C in its terminal.
+
 ## Try a synthetic folder
 
 From the repository root:

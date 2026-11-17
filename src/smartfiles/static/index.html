@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review a local file organization plan and find duplicate content.">
+  <title>Smartfiles — File workspace</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Smartfiles home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Smartfiles<span class="brand-dot">.</span></a>
+    <nav aria-label="Workspace">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item active" data-view="plan" aria-current="page"><span aria-hidden="true">▤</span> Organization plan</button>
+      <button class="nav-item" data-view="duplicates"><span aria-hidden="true">▣</span> Duplicates <span class="nav-count" id="nav-count" hidden></span></button>
+      <button class="nav-item" data-view="activity"><span aria-hidden="true">◷</span> Run history</button>
+    </nav>
+    <div class="sidebar-footer"><span class="connection-dot"></span><div><strong>Local workspace</strong><small>Files stay on this device</small></div></div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar"><span>Workspace <span class="crumb" aria-hidden="true">/</span> <strong id="breadcrumb">Organization plan</strong></span><span class="local-tag"><span></span> On this device</span></header>
+    <main>
+      <section class="intro">
+        <div><h1 id="title">Organization plan</h1><p id="description">Choose a folder and review where each file would go.</p></div>
+        <button class="button primary" id="review" disabled>Review &amp; apply <span aria-hidden="true">→</span></button>
+      </section>
+
+      <form class="folder-panel" id="folder-form">
+        <div class="folder-label"><span class="folder-icon" aria-hidden="true"></span><label for="root">Source folder</label></div>
+        <div class="folder-controls">
+          <input id="root" type="text" placeholder="/Users/you/Downloads" autocomplete="off" spellcheck="false" required>
+          <button class="button dark" id="scan" type="submit"><span aria-hidden="true">⌕</span> Scan folder</button>
+        </div>
+      </form>
+      <p id="notice" class="notice" role="status" hidden></p>
+
+      <section id="plan-view" aria-label="Organization plan">
+        <div class="metrics">
+          <article><span class="metric-icon neutral" aria-hidden="true">▤</span><div><h2>Files scanned</h2><p id="total">—</p></div></article>
+          <article><span class="metric-icon mint" aria-hidden="true">↗</span><div><h2>Ready to move</h2><p id="ready">—</p></div></article>
+          <article><span class="metric-icon lilac" aria-hidden="true">▣</span><div><h2>Duplicate groups</h2><p id="groups">—</p></div></article>
+          <article><span class="metric-icon amber" aria-hidden="true">!</span><div><h2>Conflicts</h2><p id="conflicts">—</p></div></article>
+        </div>
+
+        <div class="table-card">
+          <div class="card-header">
+            <div><h2>Proposed moves</h2><p>Preview only · Files move after confirmation</p></div>
+            <button class="button secondary" id="export-plan" disabled><span aria-hidden="true">↓</span> Export plan</button>
+          </div>
+          <div class="filters">
+            <label><span class="visually-hidden">Search files</span><input type="search" id="search" placeholder="Search files…"></label>
+            <label><span class="visually-hidden">Filter by category</span><select id="category"><option value="">All categories</option></select></label>
+            <label><span class="visually-hidden">Filter by status</span><select id="status"><option value="">All statuses</option><option value="ready">Ready</option><option value="conflict">Conflict</option></select></label>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Source file</th><th scope="col">Category</th><th scope="col">Destination</th><th scope="col">Status</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="row-count">No scan yet</span><span class="pagination"><button class="button secondary" id="previous" aria-label="Previous page" disabled>‹</button><button class="button secondary" id="next" aria-label="Next page" disabled>›</button></span></div>
+        </div>
+        <details id="issues" class="issues" hidden><summary id="issue-title">Scan issues</summary><ul id="issue-list"></ul></details>
+      </section>
+
+      <section id="duplicates-view" class="panel" aria-label="Duplicates" hidden>
+        <div class="card-header"><div><h2>Matching content</h2><p>Files grouped by size and SHA-256 digest</p></div></div>
+        <div id="duplicate-list" class="cards"></div>
+      </section>
+
+      <section id="activity-view" class="panel" aria-label="Run history" hidden>
+        <div class="card-header"><div><h2>Apply and recovery runs</h2><p>Review outcomes and download reports from this session.</p></div></div>
+        <div id="history" class="cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirm-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <div class="dialog-icon" aria-hidden="true">↗</div>
+      <h2 id="dialog-title">Apply this move plan?</h2>
+      <p id="confirm-summary"></p>
+      <p class="dialog-note">Keep the folder idle while moves run. A changed source or existing destination will be left in place.</p>
+      <label class="check-label"><input type="checkbox" id="confirm-check"> I’ve reviewed the proposed moves.</label>
+      <div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" id="apply" value="apply" disabled>Apply moves <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -12,7 +12,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m compileall -q src
 .venv/bin/python -m pip check
 .venv/bin/python -m pytest -q
-.venv/bin/pip-audit -r docs/dev-requirements.txt --no-deps
+.venv/bin/pip-audit --local
 ```
 
 Use synthetic fixtures. For move changes, test interrupted, stale and conflicting paths and verify the resulting file digests. See [requirement traceability](docs/requirements_traceability.csv).

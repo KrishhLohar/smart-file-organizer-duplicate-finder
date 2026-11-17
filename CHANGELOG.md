@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0rc2
+
+- Added a local browser workspace for filtering plans, inspecting duplicate groups,
+  confirming moves, exporting JSON, and inspecting run journals.
+- Updated CI to audit all installed third-party packages, including the tooling.
+
 ## 1.0.0rc1
 
 - Added sorted organization previews and deterministic plan IDs.
