@@ -25,7 +25,7 @@ def parser():
         prog="smartfiles",
         description="Preview file organization and find content duplicates.",
     )
-    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0rc2")
+    cli.add_argument("--version", action="version", version="%(prog)s 1.0.0")
     commands = cli.add_subparsers(dest="command", required=True)
     for name, help_text in (
         ("scan", "preview moves and find matching content"),

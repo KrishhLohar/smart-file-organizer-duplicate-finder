@@ -4,7 +4,7 @@
 
 ## Install
 
-The release candidate is verified with Python 3.12 on Apple Silicon macOS 26.5.1, using a local APFS volume. It has no third-party runtime dependencies.
+The project is verified with Python 3.12 on Apple Silicon macOS 26.5.1, using a local APFS volume. It has no third-party runtime dependencies.
 
 ```sh
 python3.12 -m venv .venv
@@ -49,6 +49,7 @@ The sample shows `receipt.txt` and `receipt-copy.md` in one matching group. The 
 - Keep the folder idle during apply. The tool rechecks source identity and digest, claims the destination with an exclusive same-volume hard link, verifies it, then unlinks the source name. Cross-volume moves and filesystems without the required operations fail closed.
 - If an interruption can have left two names for one inode, `smartfiles recover JOURNAL` shows the observed state and preserves both names for manual inspection.
 - Plans, journals and reports may contain private paths. Export paths must be new. Exports inside the selected root go directly under its excluded `.smartfiles` directory.
+- Serialized move plans are limited to 20 MiB and 100,000 operations. If a large folder exceeds the limit, scan and organize its subfolders separately.
 - Matching SHA-256 digests are strong evidence of equal contents. The redundant-byte estimate counts paths, and groups flag shared inodes. The tool does not delete duplicates or implement undo.
 
-See the [command reference](docs/cli.md), [report schema](docs/report_schema.md), [architecture](docs/architecture.md), [security policy](SECURITY.md), and [benchmark](docs/benchmark.md). Synthetic example filenames and content were created for this project. The publication license awaits the owner's decision.
+See the [command reference](docs/cli.md), [report schema](docs/report_schema.md), [architecture](docs/architecture.md), [security policy](SECURITY.md), and [benchmark](docs/benchmark.md). Synthetic example filenames and content were created for this project. A project license has not been selected.

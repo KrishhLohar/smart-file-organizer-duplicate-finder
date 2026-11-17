@@ -1,4 +1,4 @@
-name: Verify macOS release candidate
+name: Verify macOS build
 on:
   push:
   pull_request:

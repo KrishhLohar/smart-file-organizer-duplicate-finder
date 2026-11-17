@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- First release of the local CLI and browser workspace.
+
 ## 1.0.0rc2
 
 - Added a local browser workspace for filtering plans, inspecting duplicate groups,
